@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <groups>
+        <exclude>
+            <!-- Paid real-API e2e (e.g. real Gemini). Run explicitly with the paid group. -->
+            <group>paid</group>
+            <!-- Live ClickUp API e2e — env-gated, run explicitly with the live-clickup group. -->
+            <group>live-clickup</group>
+            <!-- Live Trello API e2e — env-gated, run explicitly with the live-trello group. -->
+            <group>live-trello</group>
+            <!-- Live ScrapeCreators API e2e (reddit-search, creative-analyzer shape drift) — env-gated, run explicitly with the live-scrapecreators group. -->
+            <group>live-scrapecreators</group>
+            <!-- Live account-discovery e2e (real ScrapeCreators/Apify/TikTok ad libraries) — env-gated, run explicitly with the live-discovery group. -->
+            <group>live-discovery</group>
+            <!-- Live first-run sync e2e (real VM + real Notion + real DB) — env-gated, run explicitly with the live-first-testing-plan-sync group. -->
+            <group>live-first-testing-plan-sync</group>
+            <!-- Real-Redis agents-queue round-trip — self-skips without Redis, run explicitly with the live-redis group. -->
+            <group>live-redis</group>
+            <!-- Live gateway e2e (real LLM turn) — env-gated (LIVE_AGENT_E2E), run explicitly with the live-e2e group. -->
+            <group>live-e2e</group>
+            <!-- Live Notion sync-surfacing e2e (real api.notion.com) — env-gated (RUN_LIVE_NOTION / LIVE_NOTION_TOKEN), run explicitly with the live-notion group. -->
+            <group>live-notion</group>
+            <!-- Live review-source discovery e2e (real iTunes App Store search) — env-gated (RUN_LIVE_REVIEWS), run explicitly with the live-reviews group. -->
+            <group>live-reviews</group>
+            <!-- Live Telegram Bot API e2e (real send + edit of the signup ping) — env-gated (RUN_LIVE_TELEGRAM), run explicitly with the live-telegram group. -->
+            <group>live-telegram</group>
+            <!-- Live LiteLLM proxy e2e (real mint + metadata re-stamp on agent transfer) — env-gated (RUN_LIVE_AGENT_TRANSFER), run explicitly with the live-agent-transfer group. -->
+            <group>live-agent-transfer</group>
+        </exclude>
+    </groups>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <!-- ADR-0041: a laned job pins its own lane connection (redis/bulk/agents),
+             which would otherwise bypass QUEUE_CONNECTION=sync and defer the job to
+             a worker that never runs in a test. Force the criticality-tier lane
+             connections to sync so laned Crucial/Interactive/Bulk/Provisioning jobs
+             run inline just like the default sync connection. `agents` is left on
+             its real driver so agent-turn tests keep their queued semantics. -->
+        <env name="REDIS_QUEUE_DRIVER" value="sync"/>
+        <env name="BULK_QUEUE_DRIVER" value="sync"/>
+        <!-- The signup Telegram ping is gated on these credentials being present,
+             and a developer .env carries the REAL ones. Blank them here so the
+             suite can never post to the live signups chat (QUEUE_CONNECTION=sync
+             would run the job inline). Tests that cover the ping set the config
+             themselves — see tests/Feature/Jobs/SignupTelegramNotificationTest. -->
+        <env name="TELEGRAM_SIGNUP_BOT_TOKEN" value=""/>
+        <env name="TELEGRAM_SIGNUP_CHAT_ID" value=""/>
+        <!-- ⚠️ The OPS-ALERT pair, same reasoning and the same live hole (ENG-911
+             layer 2, brought forward into ENG-908). The 2026-07-24 incident —
+             ~20 real messages fired into a live chat from the test suite — was
+             fixed only for the signup bot above; this pair was left, and had
+             simply not been hit because only two hard-to-trigger callers existed.
+             ENG-908 puts Standard-tier job failures on the Page rung, which makes
+             a stray real send materially likely, so it is blanked here rather
+             than after the blast radius widens. Tests that cover alerting mock
+             OperatorAlerts; they never rely on these. -->
+        <env name="TELEGRAM_ALERTS_BOT_TOKEN" value=""/>
+        <env name="TELEGRAM_ALERTS_CHAT_ID" value=""/>
+        <!-- ⚠️ The third rung of the same hole, and the widest. Until now the only
+             Loops write was ProcessInboundSignup, which a test reaches only by
+             dispatching it on purpose. SyncLoopsContactDetails hangs a live CRM
+             upsert off the UserObserver brand transition — a path dozens of
+             onboarding feature tests walk incidentally — so with a developer .env
+             supplying the REAL key, QUEUE_CONNECTION=sync sends a real PUT to
+             app.loops.so and rewrites whatever contact matches the test email.
+             Every test that covers Loops sets this config itself (see
+             SignupLoopsSyncTest, ProcessInboundSignupTest), so blanking it here
+             costs no coverage. -->
+        <env name="LOOPS_API_KEY" value=""/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="TIKTOK_API_BASE_URL" value="https://sandbox-ads.tiktok.com/open_api/v1.3"/>
+        <env name="AGENTS_DEFAULT_RUNTIME" value="laravel"/>
+        <env name="CLOUD_PROVIDER" value="vultr"/>
+        <env name="VULTR_SIMULATE" value="true"/>
+        <env name="VULTR_API_KEY" value="test-token"/>
+        <env name="VULTR_SNAPSHOT_ID" value="snap-test"/>
+        <env name="STRIPE_KEY" value="pk_test_fake"/>
+        <env name="STRIPE_SECRET" value="sk_test_fake"/>
+        <env name="STRIPE_WEBHOOK_SECRET" value="whsec_test_fake"/>
+        <env name="STRIPE_PRICE_ID" value="price_test_fake"/>
+        <env name="LITELLM_MASTER_KEY" value="sk-master-test-default"/>
+        <env name="LITELLM_PLATFORM_KEY" value="sk-platform-test-default"/>
+        <!--
+          Point the proxy at an unroutable host by default. Every LLM call the
+          app makes now goes through this base (ENG-891/892 moved the last two
+          direct egresses onto it), so inheriting the real value from .env would
+          aim any un-faked test request at the PRODUCTION proxy. Tests that care
+          override it per-case with https://lite-llm.test.
+        -->
+        <env name="LITELLM_BASE_URL" value="https://lite-llm.test"/>
+    </php>
+</phpunit>

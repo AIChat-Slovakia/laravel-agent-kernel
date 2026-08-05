@@ -1,0 +1,29 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    paths:
+        - app/
+    level: 8
+    ignoreErrors:
+        # Stripe webhook event data objects are dynamic StripeObjects — no static property types
+        - '#Access to an undefined property object::\$#'
+        - '#Called .env. outside of the config directory#'
+        # Service/tool methods pass through dynamic API data — strict array shapes impractical
+        -
+            message: '#no value type specified in iterable type array#'
+            paths:
+                - app/Services/
+        -
+            message: '#Unable to resolve the template type T(Key|Value)#'
+            paths:
+                - app/Services/
+        # MeasuredFirstPlanJob probes for id fields via property_exists() so any
+        # First-plan job can `use` it without per-job boilerplate. Per concrete
+        # job class those probes are statically decidable, which level 8 flags as
+        # constant conditions — but the generic reflection is the point.
+        -
+            message: '#Call to function property_exists\(\) with .+ and .(employeeId|employee|runId). will always evaluate to (true|false)#'
+            paths:
+                - app/FirstTestingPlan/Jobs/Concerns/MeasuredFirstPlanJob.php

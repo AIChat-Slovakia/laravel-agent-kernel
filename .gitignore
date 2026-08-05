@@ -1,0 +1,55 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.prod
+.env.production
+# Any ad-hoc copy of .env is a full copy of every secret. `.env.backup` alone
+# missed `.env.bak`, `.env.bak.eng924`, `.env.2026-07-30` and friends, so match
+# the shape rather than the three names someone happened to think of.
+.env.*
+!.env.example
+
+gcp-service-account*.json
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/playwright-report
+/test-results
+/database/playwright.sqlite
+/database/playwright-events.json
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+shopifyclaw-passwords.txt
+__pycache__/
+*.pyc
+klaviyo-test-key.txt
+/polaris-components
+tools-src/*/target/
+!tools-src/*/target/wasm32-wasip2/release/*.wasm
+tools-src/*/Cargo.lock
+client_secret*.json
+v8_state/
+
+# Personal Claude Code config — machine/developer-local plugin enablement,
+# not project-shared pipeline config. Shared commands/skills under .claude/
+# stay tracked; only this file is per-developer.
+/.claude/settings.json
+/.claude/settings.local.json
+*.docx
+database/schema/
+tests/e2e/__screens__/

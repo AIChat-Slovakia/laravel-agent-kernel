@@ -1,0 +1,464 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Selzee Design System — Light Theme
+   Inspired by SalesWizz, adapted for light mode
+   ============================================ */
+
+/* CSS Custom Properties */
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* shadcn-vue design tokens */
+    --background: 0 0% 93%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --border: 0 0% 83%;
+    --input: 0 0% 89%;
+    --ring: 0 0% 10%;
+    --radius: 0.75rem;
+}
+
+/* Cursor: pointer for interactive elements */
+button, [type="button"], [type="submit"], [type="reset"], [role="button"] {
+    cursor: pointer;
+}
+
+/* Selection - neutral, works on both light and dark sections */
+::selection {
+    background: rgba(140, 140, 140, 0.3);
+    color: inherit;
+}
+
+/* Smooth rendering */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar - minimal light */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(156 163 175 / 0.4);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(107 114 128 / 0.5);
+    background-clip: content-box;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide-up {
+    0% { opacity: 0; transform: translateY(10px); }
+    70% { opacity: 1; transform: translateY(-1px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+    0% { opacity: 0; transform: scale(0.95); }
+    60% { opacity: 1; transform: scale(1.01); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.4s var(--ease-out-expo) forwards;
+}
+
+.animate-slide-up {
+    animation: slide-up 0.5s var(--ease-out-expo) forwards;
+}
+
+.animate-slide-down {
+    animation: slide-down 0.5s var(--ease-out-expo) forwards;
+}
+
+.animate-scale-in {
+    animation: scale-in 0.3s var(--ease-out-expo) forwards;
+}
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 30ms; }
+.stagger-2 { animation-delay: 60ms; }
+.stagger-3 { animation-delay: 90ms; }
+.stagger-4 { animation-delay: 120ms; }
+.stagger-5 { animation-delay: 150ms; }
+.stagger-6 { animation-delay: 180ms; }
+
+/* Spring fade-in for child elements */
+@keyframes spring-in {
+    0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+    60% { opacity: 1; transform: translateY(-2px) scale(1.005); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.spring-in {
+    animation: spring-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ============================================
+   Card
+   ============================================ */
+
+.card {
+    @apply bg-white rounded-xl;
+    border: 1px solid #e4e4e4;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.02), 0 8px 16px rgba(0,0,0,0.03);
+    transition: all 0.3s var(--ease-out-expo);
+}
+
+.card-hover:hover {
+    border-color: #ccc;
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.02), 0 4px 8px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.06);
+}
+
+.card-hover:active {
+    transform: translateY(0) scale(0.995);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg
+           disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none;
+    transition: all 0.2s var(--ease-out-expo);
+    transform: translateY(0);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary {
+    @apply text-white;
+    background: #1a1a1a;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #333;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:focus {
+    @apply outline-none ring-2 ring-offset-2;
+    ring-color: #1a1a1a;
+}
+
+.btn-secondary {
+    @apply bg-white border;
+    color: #555;
+    border-color: #e0e0e0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    color: #1a1a1a;
+    border-color: #ccc;
+    background: #f8f9fa;
+}
+
+.btn-secondary:focus {
+    @apply outline-none ring-2 ring-offset-2;
+    ring-color: #ddd;
+}
+
+.btn-ghost {
+    @apply text-gray-500 bg-transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    @apply text-gray-900 bg-gray-100;
+}
+
+.btn-danger {
+    @apply bg-red-600 text-white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.btn-danger:hover:not(:disabled) {
+    @apply bg-red-500;
+}
+
+/* ============================================
+   Input
+   ============================================ */
+
+.input {
+    @apply px-3.5 py-2.5 bg-white border rounded-lg text-sm
+           placeholder:text-[#aaa]
+           focus:outline-none;
+    width: 100%;
+    color: #1a1a1a;
+    border-color: #e0e0e0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s var(--ease-out-expo);
+}
+
+/* Allow utility classes to override default full-width */
+.input.w-auto { width: auto; }
+
+.input:focus {
+    border-color: #1a1a1a;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.input-error {
+    border-color: #e55;
+}
+
+.input-error:focus {
+    border-color: #e55;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* ============================================
+   Badge
+   ============================================ */
+
+.badge {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-md;
+    letter-spacing: 0.01em;
+}
+
+/* ============================================
+   Status indicators with subtle glow
+   ============================================ */
+
+.status-dot {
+    @apply w-2 h-2 rounded-full;
+}
+
+.status-success {
+    @apply bg-emerald-500;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+}
+
+.status-warning {
+    @apply bg-amber-500;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.4);
+}
+
+.status-error {
+    @apply bg-red-500;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+}
+
+.status-neutral {
+    @apply bg-gray-400;
+    box-shadow: 0 0 4px rgba(156, 163, 175, 0.3);
+}
+
+/* ============================================
+   Skeleton loading
+   ============================================ */
+
+.skeleton {
+    @apply bg-gray-200 rounded-lg;
+    animation: skeleton-pulse 2s var(--ease-smooth) infinite;
+}
+
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   Premium checkbox
+   ============================================ */
+
+.checkbox {
+    @apply relative flex items-center select-none;
+}
+
+.checkbox input {
+    @apply sr-only;
+}
+
+.checkbox-box {
+    @apply relative flex items-center justify-center w-[18px] h-[18px] rounded-[5px];
+    @apply bg-white border border-gray-300;
+    @apply transition-all duration-200;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.checkbox:hover .checkbox-box {
+    @apply border-gray-400;
+}
+
+.checkbox input:focus-visible + .checkbox-box {
+    border-color: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.checkbox input:checked + .checkbox-box {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.checkbox-icon {
+    @apply w-[10px] h-[10px] text-white;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.15s var(--ease-spring);
+}
+
+.checkbox input:checked + .checkbox-box .checkbox-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.checkbox-label {
+    @apply ml-3 text-sm text-gray-500;
+    transition: color 0.2s var(--ease-out-expo);
+}
+
+.checkbox:hover .checkbox-label {
+    @apply text-gray-700;
+}
+
+/* ============================================
+   Smooth page transitions
+   ============================================ */
+
+/* Page transitions — Apple-style spring fade-in only */
+.page-enter-active {
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.page-leave-active {
+    transition: opacity 0.08s ease-out;
+}
+
+.page-enter-from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+}
+
+.page-leave-to {
+    opacity: 0;
+}
+
+/* Appear on first load */
+.page-appear-active {
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.page-appear-from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+}
+
+/* ============================================
+   Lift on hover
+   ============================================ */
+
+.lift-on-hover {
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
+}
+
+.lift-on-hover:hover {
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   Select dropdown styling
+   ============================================ */
+
+select.input {
+    @apply appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25em 1.25em;
+}
+
+/* ============================================
+   Divider
+   ============================================ */
+
+.divider {
+    @apply border-t border-gray-200;
+}
+
+/* ============================================
+   Smooth scroll for anchor links
+   ============================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   Pulsing green dot
+   ============================================ */
+
+@keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91, 236, 106, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(91, 236, 106, 0); }
+}
+
+.pulse-green {
+    animation: pulse-green 2s ease-in-out infinite;
+}
+
+/* ============================================
+   Blinking cursor
+   ============================================ */
+
+@keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.blink-cursor {
+    animation: blink-cursor 1s step-end infinite;
+}

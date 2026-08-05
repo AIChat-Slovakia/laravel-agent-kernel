@@ -1,0 +1,314 @@
+/*
+ * Soft dashboard kit — "Classic Console" (graphite + pink).
+ * Scoped under the `.dash` wrapper that AuthenticatedLayout puts on its root, so
+ * these styles only touch the authenticated app (never onboarding / auth / marketing).
+ * De-brutalized to match the chat's soft look: subtle borders, rounded corners,
+ * soft diffuse shadows, Inter throughout (bold weights for headings). The color
+ * scheme is unchanged — graphite (#17181c) + pink (#ec4899) accent.
+ * Used app-wide by AuthenticatedLayout and every authenticated page body.
+ */
+
+.dash {
+    --dash-bg: #e8e8e8;
+    --dash-panel: #ffffff;
+    --dash-ink: #17181c;
+    --dash-muted: #6b7280;
+    --dash-faint: #888888;
+    --dash-accent: #ec4899;
+    --dash-side: #17181c;
+    --dash-border: 1px solid #e5e7eb;
+    --dash-radius: 12px;
+    --dash-radius-sm: 10px;
+    --dash-shadow: 0 4px 14px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+    --dash-shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+    --dash-shadow-accent: 0 6px 20px rgba(236,72,153,.22), 0 1px 3px rgba(236,72,153,.15);
+    --dash-font-display: 'Inter', sans-serif;
+    --dash-font-mono: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    font-family: 'Inter', sans-serif;
+    color: var(--dash-ink);
+}
+
+/* ---- Typography ---- */
+.dash-display {
+    font-family: var(--dash-font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+.dash-mono { font-family: var(--dash-font-mono); }
+.dash-eyebrow {
+    font-family: var(--dash-font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--dash-muted);
+}
+.dash-h1 {
+    font-family: var(--dash-font-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+.dash-h2 {
+    font-family: var(--dash-font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+}
+.dash-sub {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--dash-muted);
+}
+
+/* ---- Surfaces ---- */
+.dash-card {
+    background: var(--dash-panel);
+    border: var(--dash-border);
+    border-radius: var(--dash-radius);
+    box-shadow: var(--dash-shadow);
+}
+.dash-card--flat {
+    background: var(--dash-panel);
+    border: var(--dash-border);
+    border-radius: var(--dash-radius);
+    box-shadow: none;
+}
+.dash-card--accent { box-shadow: var(--dash-shadow-accent); }
+/* Interactive tabs/cards: flat at rest, soft shadow only on hover. */
+.dash-card--hover { box-shadow: none; transition: box-shadow 0.15s; }
+.dash-card--hover:hover:not(:disabled) { box-shadow: var(--dash-shadow); }
+
+/* ---- Buttons ---- */
+.dash-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 24px;
+    border: var(--dash-border);
+    border-radius: var(--dash-radius-sm);
+    font-family: var(--dash-font-display);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+.dash-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.dash-btn--sm { height: 36px; padding: 0 14px; font-size: 11px; letter-spacing: 0.1em; }
+
+.dash-btn--solid { background: #17181c; color: #fff; border-color: #17181c; }
+.dash-btn--solid:hover:not(:disabled) { box-shadow: var(--dash-shadow); transform: translateY(-2px); }
+
+.dash-btn--accent { background: var(--dash-accent); color: #fff; border-color: var(--dash-accent); box-shadow: var(--dash-shadow-accent); }
+.dash-btn--accent:hover:not(:disabled) { transform: translateY(-2px); }
+
+.dash-btn--ghost { background: #fff; color: #17181c; }
+.dash-btn--ghost:hover:not(:disabled) { background: #17181c; color: #fff; border-color: #17181c; }
+
+.dash-btn--danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+.dash-btn--danger:hover:not(:disabled) { box-shadow: var(--dash-shadow); transform: translateY(-2px); }
+
+/* ---- Inputs ---- */
+.dash-input,
+.dash-select,
+.dash-textarea {
+    width: 100%;
+    border: var(--dash-border);
+    border-radius: var(--dash-radius-sm);
+    background: #fff;
+    font-size: 14px;
+    color: #17181c;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+.dash-input,
+.dash-select { height: 44px; padding: 0 12px; }
+/* Matches .dash-btn--sm so inputs and buttons line up on one row. */
+.dash-input--sm,
+.dash-select--sm { height: 36px; padding: 0 10px; font-size: 13px; }
+.dash-textarea { padding: 12px; font-family: var(--dash-font-mono); font-size: 13px; line-height: 1.5; }
+.dash-input:focus,
+.dash-select:focus,
+.dash-textarea:focus { outline: none; border-color: var(--dash-accent); box-shadow: 0 0 0 3px rgba(236,72,153,.15); }
+.dash-input::placeholder,
+.dash-textarea::placeholder { font-family: var(--dash-font-mono); color: var(--dash-faint); }
+.dash-label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--dash-font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--dash-faint);
+}
+
+/* ---- Pills / badges ---- */
+.dash-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: var(--dash-border);
+    border-radius: 9999px;
+    font-family: var(--dash-font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: #fff;
+}
+.dash-dot { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; }
+
+/* ---- Links / rows ---- */
+.dash-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: var(--dash-border);
+    border-radius: var(--dash-radius-sm);
+    background: #fff;
+    transition: background-color 0.15s, color 0.15s;
+}
+.dash-link-row:hover { background: #17181c; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-btn { transition: none; }
+    .dash-btn:hover:not(:disabled) { transform: none; }
+}
+
+
+/* ==========================================================================
+   My brand (Brand/Index.vue, FieldEditor.vue, CompletionOverlay.vue)
+   --------------------------------------------------------------------------
+   Global rather than scoped to Brand/Index.vue because the page, the shared
+   field editors and the guided completion overlay are three components that
+   must render the SAME control (ENG-850) - a scoped block reaches none of a
+   child component's inner elements, so scoping would have forced each surface
+   to redeclare these and drift. The `brand-` prefix is the namespace.
+   ========================================================================== */
+.brand-page { max-width: 900px; }
+.brand-logo { max-height: 56px; max-width: 200px; object-fit: contain; border-radius: 8px; background: #fff; }
+.brand-swatch { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #e5e7eb; }
+.brand-color-pick { width: 44px; height: 36px; padding: 0; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; }
+.brand-tabs { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.brand-tab {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 0.875rem; border-radius: 10px;
+    font-size: 14px; font-weight: 600; color: #6b7280; background: transparent;
+}
+.brand-tab:hover { background: #f3f4f6; color: #374151; }
+.brand-tab--active { background: #111827; color: #fff; }
+.brand-tab--active:hover { background: #111827; color: #fff; }
+.brand-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dash-accent, #ec4899); display: inline-block; }
+
+.brand-card {
+    background: #fff; border: 1px solid #ececec; border-radius: 16px; padding: 1.5rem 1.75rem;
+}
+.brand-meta { font-size: 12px; font-weight: 600; margin-top: 3px; }
+.brand-meta--gap { color: var(--dash-accent, #ec4899); }
+.brand-meta--done { color: #9ca3af; }
+.brand-why {
+    margin-top: 1.25rem; font-size: 13px; color: #6b7280; line-height: 1.55;
+    background: #fafafa; border-radius: 10px; padding: 0.75rem 0.875rem;
+}
+.brand-label { font-size: 14px; color: #9ca3af; margin-bottom: 0.375rem; }
+.brand-freeform-note { font-size: 11px; color: #b8bcc4; }
+.brand-value { font-size: 15px; color: #111827; line-height: 1.6; white-space: pre-line; }
+.brand-chip {
+    display: inline-flex; align-items: center; padding: 0.3rem 0.65rem;
+    border-radius: 8px; background: #f3f4f6; color: #374151; font-size: 14px;
+}
+.brand-mini-card { border: 1px solid #ececec; border-radius: 12px; padding: 0.875rem 1rem; }
+
+.brand-btn {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    padding: 0.4rem 0.8rem; border-radius: 9px; border: 1px solid #e5e7eb;
+    font-size: 14px; font-weight: 600; color: #374151; background: #fff;
+}
+.brand-btn:hover { background: #f9fafb; }
+.brand-btn--dark { background: #111827; color: #fff; border-color: #111827; }
+.brand-btn--dark:hover { background: #1f2937; }
+.brand-btn:disabled { opacity: 0.6; }
+
+.brand-input {
+    width: 100%; border: 1px solid #d1d5db; border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem; font-size: 14px; color: #111827; background: #fff;
+}
+.brand-input:focus { outline: none; border-color: #111827; box-shadow: 0 0 0 3px rgba(17,24,39,0.08); }
+.brand-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 2.25rem;
+    border-radius: 0.5rem; border: 1px solid #e5e7eb; color: #6b7280; background: #fff;
+}
+.brand-icon-btn:hover { color: #dc2626; border-color: #fecaca; }
+.brand-add-btn { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 13px; font-weight: 600; color: #111827; }
+.brand-hint { margin-top: 0.375rem; font-size: 13px; color: #9ca3af; }
+.brand-flash { display: flex; align-items: flex-start; gap: 0.5rem; border-radius: 12px; padding: 0.875rem 1rem; font-size: 14px; }
+.brand-flash--ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.brand-flash--err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+/* ---- Brand-completion nudge on the output pages (ENG-853) ----
+   One quiet line above the grid. It is a nudge, not an alert: nothing is gated
+   behind it, so it must not read like a blocker. */
+.brand-nudge {
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    margin: -0.25rem 0 1.25rem; padding: 0.7rem 0.9rem;
+    border: 1px solid #f1e4ee; border-radius: 12px; background: #fdf6fa;
+    font-size: 14px; color: #4b5563;
+}
+.brand-nudge a { color: #111827; font-weight: 600; text-decoration: underline; }
+.brand-nudge-x { color: #9ca3af; padding: 0.125rem; }
+.brand-nudge-x:hover { color: #4b5563; }
+
+/* ---- Suggestion bubbles on a blank field (Brand/FieldEditor.vue, ENG-851) ----
+   Quieter than the onboarding chips they come from: this is a settings page, and
+   the bubbles sit above an input the user may well ignore. */
+.brand-sugg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin-bottom: 0.5rem; }
+.brand-sugg-label {
+    font-size: 11px; font-weight: 600; color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.125rem;
+}
+.brand-sugg-chip {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.25rem 0.6rem; border-radius: 999px;
+    border: 1px dashed #d1d5db; background: #fff; color: #4b5563; font-size: 13px;
+}
+.brand-sugg-chip:hover { border-color: #9ca3af; color: #111827; }
+.brand-sugg-chip--on {
+    border-style: solid; border-color: #111827; background: #111827; color: #fff;
+}
+
+/* ---- Guided completion overlay (Brand/CompletionOverlay.vue, ENG-850) ---- */
+.brand-seq {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 5vh 1rem 2rem;
+    background: rgba(17, 24, 39, 0.45);
+    overflow-y: auto;
+}
+.brand-seq-panel {
+    width: 100%; max-width: 560px;
+    background: #fff; border-radius: 16px; padding: 1.5rem 1.75rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+.brand-seq-count {
+    font-size: 12px; font-weight: 600; color: #9ca3af;
+    text-transform: uppercase; letter-spacing: 0.06em;
+}
+.brand-seq-why { margin-top: 0.5rem; font-size: 13px; color: #6b7280; line-height: 1.55; }
+.brand-seq-body {
+    margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #f0f0f0;
+    display: flex; flex-direction: column; gap: 1.25rem;
+}
+.brand-seq-set { font-size: 13px; color: #9ca3af; }
+.brand-seq-done { font-size: 14px; color: #6b7280; }
+.brand-seq-foot {
+    margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+}
