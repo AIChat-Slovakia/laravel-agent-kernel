@@ -31,7 +31,7 @@ const page = usePage();
 // Support inbox: load the Crisp widget on the authenticated shell (every
 // logged-in page; onboarding uses its own layout so it's excluded). Idempotent.
 onMounted(() => loadCrisp(page.props.crisp_website_id, page.props.auth?.user));
-const bookCallUrl = 'https://cal.com/selzee/openclaw';
+const bookCallUrl = 'https://cal.com/leadalf/winning-ads';
 const affiliateUrl = 'https://selzee.com/partners';
 
 const agents = computed(() => page.props.sidebar_employees ?? []);
