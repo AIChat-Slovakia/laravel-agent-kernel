@@ -97,6 +97,12 @@ php artisan schedule:work  # scheduled turns and the stale-turn reaper
 runs the reaper that settles turns stranded by a worker death, and the tick that
 fires scheduled turns at all.
 
+## Checks
+
+There is no GitHub Actions workflow. `scripts/ci/remote-check.sh <commit>` runs the checks for one exact commit on
+the team's remote Linux box (`ssh remote-mac`): composer install, `php -l`, Pint, Larastan, the frontend build,
+migrate and `php artisan test` on sqlite, and `composer audit`. It exits 0 only when every check passes.
+
 ## License
 
 MIT.
